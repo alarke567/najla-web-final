@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Helmet, HelmetProvider } from 'react-helmet-async'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -76,6 +76,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [form, setForm] = useState({ name: '', occasion: '', budget: '', phone: '', notes: '' })
   const reducedMotion = useReducedMotion()
+  const preloaderRef = useRef<HTMLDivElement>(null)
   const text = locales[locale]
   const dir = locale === 'ar' ? 'rtl' : 'ltr'
 
@@ -87,6 +88,50 @@ export default function App() {
     ),
     [locale],
   )
+
+  // ── Preloader ────────────────────────────────────────────────
+  useEffect(() => {
+    const el = preloaderRef.current
+    if (!el) return
+
+    const MIN_MS = reducedMotion ? 0 : 2600
+    const start = Date.now()
+
+    if (!reducedMotion) {
+      // Draw the infinity stroke
+      gsap.fromTo('.pl-path',
+        { strokeDashoffset: 1, strokeDasharray: 1 },
+        { strokeDashoffset: 0, duration: 1.9, ease: 'power2.inOut', delay: 0.1 },
+      )
+      // Brand name rises in
+      gsap.fromTo('.pl-name',
+        { autoAlpha: 0, y: 14 },
+        { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', delay: 1.0 },
+      )
+      // Dots pulse
+      gsap.to('.pl-dot', {
+        scaleY: 0.35, repeat: -1, yoyo: true,
+        duration: 0.52, ease: 'power1.inOut', stagger: 0.17,
+      })
+    }
+
+    const dismiss = () => {
+      const wait = Math.max(0, MIN_MS - (Date.now() - start))
+      setTimeout(() => {
+        gsap.to(el, {
+          autoAlpha: 0, scale: 1.03, duration: 0.7, ease: 'power2.inOut',
+          onComplete: () => { el.style.display = 'none' },
+        })
+      }, wait)
+    }
+
+    if (document.readyState === 'complete') { dismiss() }
+    else { window.addEventListener('load', dismiss, { once: true }) }
+
+    // Hard fallback — never block longer than 6s
+    const fallback = setTimeout(dismiss, 6000)
+    return () => clearTimeout(fallback)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     document.documentElement.lang = locale
@@ -325,6 +370,40 @@ export default function App() {
 
       <div id="scroll-progress" aria-hidden="true" />
       <div id="cursor" aria-hidden="true" />
+
+      {/* ── PRELOADER ──────────────────────────────────────── */}
+      <div className="preloader" ref={preloaderRef} aria-label="Loading" role="status">
+        <div className="pl-inner">
+          <svg className="pl-infinity" viewBox="0 0 200 96" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="plGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%"   stopColor="#E6D7FF" />
+                <stop offset="45%"  stopColor="#AB47BC" />
+                <stop offset="100%" stopColor="#4A154B" />
+              </linearGradient>
+            </defs>
+            <path
+              className="pl-path"
+              pathLength="1"
+              d="M100,48 C110,20 138,4 159,4 C183,4 198,24 198,48 C198,72 183,92 159,92 C138,92 110,76 100,48 C90,20 62,4 41,4 C17,4 2,24 2,48 C2,72 17,92 41,92 C62,92 90,76 100,48 Z"
+              stroke="url(#plGrad)"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          <p className="pl-name" aria-live="polite">
+            <span className="pl-name-ar">ورد نجلاء</span>
+            <span className="pl-name-en">Najla Flowers</span>
+          </p>
+
+          <div className="pl-dots" aria-hidden="true">
+            <span className="pl-dot" />
+            <span className="pl-dot" />
+            <span className="pl-dot" />
+          </div>
+        </div>
+      </div>
 
       <div className="site-shell" dir={dir}>
 

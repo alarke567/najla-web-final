@@ -969,6 +969,64 @@ img { display: block; max-width: 100%; }
   box-shadow: 0 2px 12px rgba(74, 21, 75, 0.1);
 }
 
+/* ─── Preloader ─────────────────────────────────────────────── */
+
+.preloader {
+  position: fixed; inset: 0; z-index: 999;
+  background: #1A0B1A;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.pl-inner {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 2rem;
+}
+
+.pl-infinity {
+  width: 180px; height: 86px;
+  filter: drop-shadow(0 0 24px rgba(171, 71, 188, 0.55));
+  animation: pl-breathe 2.8s ease-in-out infinite;
+}
+
+@keyframes pl-breathe {
+  0%, 100% { filter: drop-shadow(0 0 20px rgba(171,71,188,0.4)); }
+  50%       { filter: drop-shadow(0 0 38px rgba(171,71,188,0.75)); }
+}
+
+.pl-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.pl-name {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  opacity: 0;
+}
+
+.pl-name-ar {
+  font-family: var(--font-family-display);
+  font-size: 2rem; font-weight: 600; line-height: 1;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.pl-name-en {
+  font-size: 0.75rem; font-weight: 400;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(230, 215, 255, 0.45);
+}
+
+.pl-dots {
+  display: flex; gap: 0.5rem; align-items: center;
+}
+
+.pl-dot {
+  display: block;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--color-peony);
+  opacity: 0.8;
+}
+
 /* ─── Scroll Progress Bar ───────────────────────────────────── */
 
 #scroll-progress {
