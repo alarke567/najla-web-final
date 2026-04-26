@@ -503,8 +503,8 @@ export default function App() {
                   </a>
                 </div>
                 <div className="about-images">
-                  <div className="about-img-1" data-parallax="4" style={{ backgroundImage: `url(${assets.about1})` }} />
-                  <div className="about-img-2" data-parallax="7" style={{ backgroundImage: `url(${assets.about2})` }} />
+                  <div className="about-img-1" style={{ backgroundImage: `url(${assets.about1})` }} />
+                  <div className="about-img-2" style={{ backgroundImage: `url(${assets.about2})` }} />
                 </div>
               </div>
             </div>

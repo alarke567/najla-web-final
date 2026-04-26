@@ -234,13 +234,13 @@ img { display: block; max-width: 100%; }
 
 .hero-video-iframe {
   position: absolute; top: 50%; left: 50%;
-  width: 300vw; height: 300vh;
+  /* Maintain 16:9 while always covering the viewport */
+  width: 100vw;
+  height: 56.25vw;   /* 100 / (16/9) */
+  min-height: 100vh;
+  min-width: 177.78vh; /* 100 * (16/9) */
   transform: translate(-50%, -50%);
   pointer-events: none; border: 0;
-}
-
-@media (min-width: 768px) {
-  .hero-video-iframe { width: 160vw; height: 160vh; }
 }
 
 .hero-overlay {
@@ -747,6 +747,9 @@ img { display: block; max-width: 100%; }
   background: linear-gradient(160deg, #3D1140 0%, #5C1B5E 50%, #4A154B 100%);
   padding: 3.5rem 0 3rem;
   overflow: hidden;
+  /* mask fade on edges */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
 }
 
 @media (min-width: 768px) { .partners-section { padding: 5rem 0 4rem; } }
@@ -759,12 +762,15 @@ img { display: block; max-width: 100%; }
 }
 
 .partners-track {
-  display: flex; gap: 1.5rem; overflow-x: auto; padding: 0.5rem 1.5rem 1.5rem;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
+  display: flex; gap: 1.5rem;
+  width: max-content;
+  padding: 0.5rem 0 1.5rem;
+  animation: marquee 32s linear infinite;
 }
 
-.partners-track::-webkit-scrollbar { display: none; }
+.partners-track:hover { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) { .partners-track { animation: none; } }
 
 .partner-card {
   flex-shrink: 0;
