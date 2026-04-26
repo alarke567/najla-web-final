@@ -256,18 +256,6 @@ export default function App() {
         )
       })
 
-      // ── Marquee speed up on scroll ─────────────────────────────
-      ScrollTrigger.create({
-        trigger: '.marquee-section',
-        start: 'top bottom', end: 'bottom top',
-        onUpdate: (self) => {
-          const track = document.querySelector('.marquee-track') as HTMLElement | null
-          if (track) {
-            const spd = 28 + self.getVelocity() * 0.01
-            track.style.animationDuration = `${Math.max(10, Math.min(40, 38 - Math.abs(spd * 0.2)))}s`
-          }
-        },
-      })
 
       // ── Nav: deepen shadow on scroll ──────────────────────────
       ScrollTrigger.create({
